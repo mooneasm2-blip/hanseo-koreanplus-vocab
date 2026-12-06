@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>얼마예요? · 한서대 한국어</title>
+<link rel="stylesheet" href="./practice-navigation.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff6f2;color:#213b36;font:16px/1.55 system-ui,sans-serif}
+main{max-width:650px;margin:auto;padding:12px 14px}h1{font-size:clamp(27px,6vw,40px);line-height:1.2;margin:5px 0 6px}p{margin:0}header p{color:#405e54}
+.panel{background:#fff;border:1px solid #bad2c7;border-radius:14px;padding:13px;margin:10px 0}
+.product{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;text-align:center;background:#e0efe7}
+.picture{display:grid;place-items:center;min-height:62px}.emoji{font-size:48px;line-height:1}.product-name{font-weight:700}
+.price{font-size:clamp(27px,7vw,49px);font-weight:850;color:#174737;white-space:nowrap}.price small{font-size:.48em}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:750;margin-bottom:6px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+button{font:inherit;min-height:44px;padding:5px 8px;border:1px solid #aac4b9;border-radius:9px;background:white;color:#173e35;cursor:pointer;overflow-wrap:anywhere}
+button:focus-visible,a:focus-visible{outline:3px solid #9f5200;outline-offset:2px}
+.choices button.wrong{border-color:#ac4450;box-shadow:inset 0 0 0 1px #ac4450}
+.choices button.correct{border-color:#287347;background:#d8efdf}
+.bottom{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.primary{background:#14614f;color:#fff;border-color:#14614f;font-weight:700}
+.feedback{min-height:26px;margin-top:8px}.feedback strong{font-size:21px;color:#156442}
+.art{display:block;position:relative;width:1em;height:1em;font-size:clamp(32px,9vw,54px)}.mini .art{font-size:18px}.art:before,.art:after{position:absolute;content:""}.coffee:before,.juice:before{width:.64em;height:.66em;left:.16em;top:.17em;border:2px solid #774d37;border-radius:.08em .08em .16em .16em;background:linear-gradient(#ffefcc 15%,#a45d38 17%,#753b27 87%)}.coffee:after{width:.21em;height:.27em;border:2px solid #774d37;border-left:0;left:.84em;top:.35em;border-radius:0 50% 50% 0}.juice:before{background:linear-gradient(#fff5df 12%,#ffae38 13%,#ec781a 95%);border-color:#b75b00}.juice:after{height:.48em;width:.06em;left:.63em;top:0;background:#cc424b;transform:rotate(10deg)}.kimbap:before{inset:.36em -.04em .23em -.04em;background:#263b33;border-radius:.14em;transform:rotate(-22deg)}.kimbap:after{width:.4em;height:.4em;right:-.04em;top:.21em;border:2px solid #24342f;border-radius:50%;background:radial-gradient(circle,#ee9a43 23%,#588648 29%,#f8dfa4 34%,#fff8eb 54%)}.bibimbap:before{inset:.45em .04em .12em;background:#8c4c37;border-radius:0 0 44% 44%}.bibimbap:after{inset:.24em .04em .43em;background:radial-gradient(ellipse at center,#f2a51f 13%,#fff6cd 15%,#fff6cd 26%,transparent 28%),conic-gradient(#54864a 25%,#d85b38 25% 50%,#d99140 50% 75%,#72a563 75%);border:2px solid #8c4c37;border-radius:50%}.cola:before{inset:.12em .24em .09em;background:linear-gradient(#ebd9d4 8%,#bb263b 9% 43%,#fff1d7 44% 55%,#b82236 56% 90%,#e6d5cc 91%);border:1px solid #841b31;border-radius:.12em}.bottle:before{inset:.27em .23em .08em;background:linear-gradient(#cee9ec 20%,#5b93ba 21% 56%,#a6d9d5 57%);border:1px solid #42718a;border-radius:.15em .15em .08em .08em}.bottle:after{inset:.1em .38em .68em;border-radius:.04em;background:#2d657e}.desk:before{inset:.29em .08em .47em;background:#b97b43;border-radius:.06em;border-bottom:.08em solid #80532f}.desk:after{inset:.51em .16em .09em;border-inline:.09em solid #80532f}.eraser:before{inset:.30em .10em;background:linear-gradient(90deg,#df7191 53%,#80b6d0 54%);border:1px solid #a95470;border-radius:.07em;transform:rotate(-24deg)}.chair:before{inset:.09em .21em .36em;background:#c99954;border-radius:.1em;border-bottom:.14em solid #a26938}.chair:after{inset:.64em .3em .09em;border-inline:.075em solid #80532f}
+</style>
+</head>
+<body>
+<nav class="practice-nav" aria-label="한국어 학습 도구">
+<a href="./index.html">홈</a><a href="./hangul.html">한글</a><a href="./vocabulary.html#supplement">부가학습</a><a href="./practicedate.html">날짜</a><a href="./practicetime.html">시간</a>
+</nav>
+<main>
+<header><h1>얼마예요?</h1><p>가격표를 보고 한국어로 맞게 읽은 것을 고르세요.</p></header>
+<section class="panel product" aria-label="물건과 가격표">
+  <div><div class="picture" id="picture" aria-hidden="true"></div><p class="product-name" id="productName"></p></div>
+  <p class="price"><span id="amount"></span> <small>원</small></p>
+</section>
+<section class="panel">
+  <fieldset><legend>얼마예요?</legend><div class="choices" id="choices"></div></fieldset>
+  <p id="feedback" class="feedback" role="status"></p>
+  <div class="bottom"><button id="next" class="primary" type="button">다른 문제</button><button id="replay" type="button" hidden>🔊 다시 듣기</button></div>
+  <p id="audioStatus" role="status"></p>
+</section>
+</main>
+<script src="./price-pronunciation.js"></script>
+<script>
+const products=[
+ ["커피","coffee",1500,5500],["주스","juice",1500,5500],["콜라","cola",900,2500],
+ ["김밥","kimbap",2000,5000],["비빔밥","bibimbap",5000,12000],["물","bottle",500,1800],
+ ["사과","🍎",700,3000],["바나나","🍌",500,2500],["수박","🍉",8000,25000],
+ ["연필","✏️",100,1500],["지우개","eraser",100,1200],["공책","📓",700,3000],
+ ["책","📕",5000,20000],["의자","chair",10000,35000],["책상","desk",15000,50000]
+];
+const $=id=>document.getElementById(id);
+const amounts=Object.keys(pricesWithAudio).map(Number);
+const audio=new Audio();
+let pool=[],product,price,solved=false,playback=0;
+function shuffle(values){
+ const copy=[...values];
+ for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
+ return copy;
+}
+function playPrice(){
+ const attempt=++playback;
+ $("audioStatus").textContent="";
+ audio.pause();
+ audio.src="data:audio/mpeg;base64,"+pricesWithAudio[price][1];
+ audio.play().catch(()=>{
+  if(attempt===playback)$("audioStatus").textContent="다시 듣기를 눌러 발음을 재생해 보세요.";
+ });
+}
+function answer(guess,button){
+ if(solved)return;
+ if(guess!==price){
+  for(const choice of $("choices").children)choice.classList.remove("wrong");
+  button.classList.add("wrong");
+  $("feedback").textContent="값을 다시 읽어 보세요.";
+  return;
+ }
+ solved=true;
+ for(const choice of $("choices").children){choice.disabled=true;choice.classList.remove("wrong");}
+ button.classList.add("correct");
+ const phrase=document.createElement("strong");
+ phrase.textContent=pricesWithAudio[price][0];
+ $("feedback").replaceChildren(phrase);
+ $("replay").hidden=false;
+ $("next").textContent="다음 문제";
+ playPrice();
+}
+function start(){
+ ++playback;
+ audio.pause();
+ if(!pool.length){
+  pool=shuffle(products);
+  if(pool.at(-1)===product)[pool[0],pool[pool.length-1]]=[pool.at(-1),pool[0]];
+ }
+ product=pool.pop();
+ const [name,icon,minimum,maximum]=product;
+ price=shuffle(amounts.filter(value=>value>=minimum&&value<=maximum))[0];
+ solved=false;
+ const picture=document.createElement("span");
+ if(/^[a-z]+$/.test(icon))picture.className="art "+icon;
+ else{picture.className="emoji";picture.textContent=icon;}
+ $("picture").replaceChildren(picture);
+ $("productName").textContent=name;
+ $("amount").textContent=price.toLocaleString("ko-KR");
+ $("feedback").textContent="";
+ $("audioStatus").textContent="";
+ $("replay").hidden=true;
+ $("next").textContent="다른 문제";
+ const close=amounts.filter(value=>value!==price).sort((a,b)=>Math.abs(a-price)-Math.abs(b-price)).slice(0,6);
+ $("choices").replaceChildren(...shuffle([price,...shuffle(close).slice(0,3)]).map(value=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.textContent=pricesWithAudio[value][0];
+  button.addEventListener("click",()=>answer(value,button));
+  return button;
+ }));
+}
+$("replay").addEventListener("click",playPrice);
+$("next").addEventListener("click",start);
+start();
+</script>
+</body>
+</html>
