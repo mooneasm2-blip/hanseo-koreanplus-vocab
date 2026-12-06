@@ -25,10 +25,13 @@
 <button type="submit" class="primary" id="check" disabled>정답 확인</button>
 <button type="button" id="next">다른 문제</button>
 <p id="feedback" class="feedback" role="status"></p>
+<button type="button" id="replay" hidden>🔊 다시 듣기</button>
 </div>
+<p id="audioStatus" role="status"></p>
 </form>
 <details class="panel"><summary>단위 보기</summary><p class="example">잔 · 컵에 담긴 음료 / 병 · 병에 담긴 음료 / 캔 · 캔에 담긴 음료 / 그릇 · 그릇에 담긴 음식 / 줄 · 자르기 전의 김밥 / 권 · 책, 공책 / 자루 · 연필, 볼펜 / 개 · 과일, 지우개, 가구</p></details>
 </main>
+<script src="./quantity-pronunciation.js"></script>
 <script>
 const items=[
  ["커피","잔","coffee","음식"],["주스","잔","juice","음식"],["밥","그릇","🍚","음식"],["비빔밥","그릇","bibimbap","음식"],["김밥","줄","kimbap","음식"],["콜라","캔","cola","음식"],["음료수","병","bottle","음식"],
@@ -45,6 +48,20 @@ const shuffled=list=>{
  return result;
 };
 let bag=[],item,count,answer,selection,solved,choices;
+const audioPlayer=new Audio();
+let audioRequest=0;
+function playAnswer(){
+ const request=++audioRequest;
+ $("audioStatus").textContent="";
+ const phrase=Object.values(answer).join(" ");
+ const clip=typeof quantityAudio==="object"?quantityAudio[phrase]:null;
+ if(!clip){$("audioStatus").textContent="발음 파일을 불러오지 못했어요.";return;}
+ audioPlayer.pause();
+ audioPlayer.src="data:audio/mpeg;base64,"+clip;
+ audioPlayer.play().catch(()=>{
+  if(request===audioRequest)$("audioStatus").textContent="소리를 재생하지 못했어요. 다시 듣기를 눌러 주세요.";
+ });
+}
 function art(icon){
  const span=document.createElement("span");
  span.setAttribute("aria-hidden","true");
@@ -94,6 +111,10 @@ function choose(group,value){
  $("check").disabled=Object.keys(selection).length!==3;
 }
 function start(){
+ ++audioRequest;
+ audioPlayer.pause();
+ $("audioStatus").textContent="";
+ $("replay").hidden=true;
  const previous=item;
  if(!bag.length){
   bag=shuffled(items);
@@ -137,8 +158,11 @@ $("quiz").addEventListener("submit",event=>{
  phrase.textContent=Object.values(answer).join(" ");
  $("feedback").replaceChildren(phrase);
  $("next").textContent="다음 문제";
+ $("replay").hidden=false;
+ playAnswer();
 });
 $("next").addEventListener("click",start);
+$("replay").addEventListener("click",playAnswer);
 start();
 </script>
 </body>
