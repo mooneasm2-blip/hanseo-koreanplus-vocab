@@ -6,7 +6,7 @@
 <title>-아/어요 연습 · 한서대 한국어</title>
 <link rel="stylesheet" href="./practice-navigation.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eff6f2;color:#213b36;font:16px/1.55 system-ui,sans-serif}main{max-width:650px;margin:auto;padding:12px 14px}h1{font-size:clamp(26px,6vw,38px);margin:0}h2,p{margin:0}.panel{background:white;border:1px solid #bad2c7;border-radius:14px;padding:12px;margin:10px 0}summary{cursor:pointer;font-weight:750}.rules{padding-left:23px;margin:8px 0}.tabs,.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.tabs button{flex:1}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}button{font:inherit;min-height:44px;padding:4px 8px;border:1px solid #aac4b9;border-radius:9px;background:white;color:#173e35;cursor:pointer;overflow-wrap:anywhere}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #9f5200;outline-offset:2px}button:disabled{opacity:.65;cursor:default}button[aria-pressed=true],#next{background:#14614f;color:white;border-color:#14614f}.wrong{border-color:#a33946;box-shadow:inset 0 0 0 1px #a33946}.correct{border-color:#287347;background:#d8efdf}.correct:disabled{opacity:1}.progress{color:#47655a}.expression{font-size:clamp(20px,5vw,27px);margin:8px 0}.expression strong{color:#155f49}#feedback{min-height:25px}#audioStatus{font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:#eff6f2;color:#213b36;font:16px/1.55 system-ui,sans-serif}main{max-width:650px;margin:auto;padding:12px 14px}h1{font-size:clamp(26px,6vw,38px);margin:0}h2,p{margin:0}.panel{background:white;border:1px solid #bad2c7;border-radius:14px;padding:12px;margin:10px 0}summary{cursor:pointer;font-weight:750}.rules{padding-left:23px;margin:8px 0}.tabs,.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.tabs button{flex:1}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}button{font:inherit;min-height:44px;padding:4px 8px;border:1px solid #aac4b9;border-radius:9px;background:white;color:#173e35;cursor:pointer;overflow-wrap:anywhere}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #9f5200;outline-offset:2px}button:disabled{opacity:.65;cursor:default}button[aria-pressed=true],#next{background:#14614f;color:white;border-color:#14614f}.wrong{border-color:#a33946;box-shadow:inset 0 0 0 1px #a33946}.correct{border-color:#287347;background:#d8efdf}.correct:disabled{opacity:1}.progress{color:#47655a;margin-top:7px}.expression{font-size:clamp(20px,5vw,27px);margin:8px 0}.expression strong{color:#155f49}#feedback{min-height:25px}#audioStatus{font-size:14px}
 </style>
 </head>
 <body>
@@ -25,10 +25,12 @@
 <p>‘다’를 빼고 마지막 글자의 모음을 보세요. 모음이 만나면 줄어들기도 해요. 가다 → 가요, 보다 → 봐요, 마시다 → 마셔요.</p>
 </details>
 <div class="tabs" aria-label="연습 종류">
-<button id="verb" type="button" aria-pressed="true">동사 연습</button>
-<button id="adjective" type="button" aria-pressed="false">형용사 연습</button>
+<button id="verb" type="button" aria-pressed="true">동사(V) 연습</button>
+<button id="adjective" type="button" aria-pressed="false">형용사(A) 연습</button>
 </div>
 <section class="panel" aria-labelledby="prompt">
+<p>동사(V) · Verb　 형용사(A) · Adjective</p>
+<div class="actions"><button id="basicMode" type="button" hidden>기본 6문제</button><button id="randomMode" type="button" hidden>전체 랜덤</button></div>
 <p class="progress" id="progress"></p>
 <h2 id="prompt"></h2>
 <p class="expression" id="expression"></p>
@@ -39,16 +41,44 @@
 </section>
 </main>
 <script src="./grammar-audio.js"></script>
+<script src="./grammar-extra-audio.js"></script>
 <script>
 const exercises = [["먹다", "어", "먹어요", "저는 밥을 ", ".", "먹아요", "먹해요"], ["가다", "아", "가요", "학교에 ", ".", "가아요", "가어요"], ["보다", "아", "봐요", "친구와 영화를 ", ".", "보요", "보어요"], ["배우다", "어", "배워요", "저는 한국어를 ", ".", "배우요", "배우아요"], ["마시다", "어", "마셔요", "물을 ", ".", "마시아요", "마시요"], ["공부하다", "해", "공부해요", "도서관에서 ", ".", "공부하아요", "공부하어요"], ["좋다", "아", "좋아요", "오늘은 날씨가 ", ".", "좋어요", "좋해요"], ["재미있다", "어", "재미있어요", "이 영화가 ", ".", "재미있아요", "재미있해요"], ["시원하다", "해", "시원해요", "이 물이 ", ".", "시원하아요", "시원하어요"], ["비싸다", "아", "비싸요", "이 가방이 ", ".", "비싸아요", "비싸어요"], ["깨끗하다", "해", "깨끗해요", "교실이 ", ".", "깨끗하아요", "깨끗하어요"], ["친절하다", "해", "친절해요", "우리 선생님이 ", ".", "친절하아요", "친절하어요"]];
+const extraExercises={"verb":[["좋아하다","해","좋아해요","저는 한국 음식을 ",".","좋아하아요","좋아하어요"],["사다","아","사요","빵집에서 빵을 ",".","사아요","사어요"],["아르바이트하다","해","아르바이트해요","주말에 카페에서 ",".","아르바이트하아요","아르바이트하어요"],["전화하다","해","전화해요","저녁에 친구에게 ",".","전화하아요","전화하어요"],["만나다","아","만나요","오늘 친구를 ",".","만나아요","만나어요"],["읽다","어","읽어요","도서관에서 책을 ",".","읽아요","읽해요"],["일하다","해","일해요","저는 회사에서 ",".","일하아요","일하어요"],["운동하다","해","운동해요","공원에서 ",".","운동하아요","운동하어요"],["자다","아","자요","밤에 일찍 ",".","자아요","자어요"],["숙제하다","해","숙제해요","집에서 ",".","숙제하아요","숙제하어요"],["오다","아","와요","친구가 우리 집에 ",".","오아요","오어요"],["구경하다","해","구경해요","시장에서 옷을 ",".","구경하아요","구경하어요"],["등산하다","해","등산해요","주말에 ",".","등산하아요","등산하어요"],["빨래하다","해","빨래해요","토요일에 ",".","빨래하아요","빨래하어요"],["사진을 찍다","어","사진을 찍어요","공원에서 ",".","사진을 찍아요","사진을 찍해요"],["산책하다","해","산책해요","저녁에 공원에서 ",".","산책하아요","산책하어요"],["쇼핑하다","해","쇼핑해요","백화점에서 ",".","쇼핑하아요","쇼핑하어요"],["청소하다","해","청소해요","아침에 ",".","청소하아요","청소하어요"],["가르치다","어","가르쳐요","선생님은 한국어를 ",".","가르치아요","가르치어요"],["일어나다","아","일어나요","아침 일곱 시에 ",".","일어나아요","일어나어요"],["세수하다","해","세수해요","아침에 먼저 ",".","세수하아요","세수하어요"],["이를 닦다","아","이를 닦아요","밥을 먹고 ",".","이를 닦어요","이를 닦해요"],["화장하다","해","화장해요","아침에 ",".","화장하아요","화장하어요"],["옷을 입다","어","옷을 입어요","아침에 ",".","옷을 입아요","옷을 입해요"],["샤워하다","해","샤워해요","운동하고 ",".","샤워하아요","샤워하어요"],["요리하다","해","요리해요","부엌에서 ",".","요리하아요","요리하어요"],["이야기하다","해","이야기해요","친구하고 ",".","이야기하아요","이야기하어요"],["회의하다","해","회의해요","회사에서 ",".","회의하아요","회의하어요"],["수업이 끝나다","아","수업이 끝나요","오후 세 시에 ",".","수업이 끝나아요","수업이 끝나어요"],["시험이 끝나다","아","시험이 끝나요","내일 ",".","시험이 끝나아요","시험이 끝나어요"],["여행하다","해","여행해요","방학에 ",".","여행하아요","여행하어요"],["캠핑을 하다","해","캠핑을 해요","주말에 ",".","캠핑을 하아요","캠핑을 하어요"],["축구하다","해","축구해요","친구들하고 ",".","축구하아요","축구하어요"],["농구하다","해","농구해요","학교에서 ",".","농구하아요","농구하어요"],["야구하다","해","야구해요","토요일에 ",".","야구하아요","야구하어요"],["수영하다","해","수영해요","여름에 ",".","수영하아요","수영하어요"],["테니스 치다","어","테니스 쳐요","친구하고 ",".","테니스 치아요","테니스 치어요"],["골프 치다","어","골프 쳐요","일요일에 ",".","골프 치아요","골프 치어요"],["빌리다","어","빌려요","도서관에서 책을 ",".","빌리아요","빌리어요"],["비가 오다","아","비가 와요","오늘은 ",".","비가 오아요","비가 오어요"],["눈이 오다","아","눈이 와요","겨울에 ",".","눈이 오아요","눈이 오어요"],["바람이 불다","어","바람이 불어요","오늘은 ",".","바람이 불아요","바람이 불해요"],["스키를 타다","아","스키를 타요","스키장에서 ",".","스키를 타아요","스키를 타어요"],["나가다","아","나가요","저는 아침에 집에서 ",".","나가아요","나가어요"]],"adjective":[["맛있다","어","맛있어요","이 비빔밥이 ",".","맛있아요","맛있해요"],["맛없다","어","맛없어요","이 음식은 ",".","맛없아요","맛없해요"],["재미없다","어","재미없어요","이 영화는 ",".","재미없아요","재미없해요"],["많다","아","많아요","시장에 사람이 ",".","많어요","많해요"],["싸다","아","싸요","이 옷이 ",".","싸아요","싸어요"],["힘들다","어","힘들어요","오늘 일이 ",".","힘들아요","힘들해요"],["맑다","아","맑아요","오늘은 날씨가 ",".","맑어요","맑해요"],["흐리다","어","흐려요","오늘은 하늘이 ",".","흐리아요","흐리어요"],["따뜻하다","해","따뜻해요","봄에는 날씨가 ",".","따뜻하아요","따뜻하어요"],["춥다","ㅂ","추워요","겨울에는 ",".","춥아요","춥어요"],["덥다","ㅂ","더워요","여름에는 ",".","덥아요","덥어요"],["어렵다","ㅂ","어려워요","이 문제가 ",".","어렵아요","어렵어요"],["쉽다","ㅂ","쉬워요","이 문제가 ",".","쉽아요","쉽어요"],["무겁다","ㅂ","무거워요","이 가방이 ",".","무겁아요","무겁어요"],["가볍다","ㅂ","가벼워요","이 공책이 ",".","가볍아요","가볍어요"],["맵다","ㅂ","매워요","이 김치가 ",".","맵아요","맵어요"],["무섭다","ㅂ","무서워요","이 영화가 ",".","무섭아요","무섭어요"],["귀엽다","ㅂ","귀여워요","이 강아지가 ",".","귀엽아요","귀엽어요"],["반갑다","ㅂ","반가워요","만나서 ",".","반갑아요","반갑어요"],["예쁘다","ㅡ","예뻐요","이 꽃이 ",".","예쁘아요","예쁘어요"],["어떻다","ㅎ","어때요","오늘 날씨가 ","?","어떻아요","어떻어요"],["안녕하다","해","안녕해요","가족은 모두 ","?","안녕하아요","안녕하어요"],["있다","어","있어요","책상 위에 책이 ",".","있아요","있해요"]]};
 const $=id=>document.getElementById(id);
 const vowelNames="ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
 const audio=new Audio();
-let kind="verb",index=0,stage="rule",playback=0;
-const group=()=>kind==="verb"?exercises.slice(0,6):exercises.slice(6);
-function current(){return group()[index];}
+const labels={verb:"동사(V)",adjective:"형용사(A)"};
+const storageKey="hanseo-grammar-base-completion-v1";
+let unlocked={};
+try{unlocked=JSON.parse(localStorage.getItem(storageKey))||{};}catch{}
+const modes={
+ verb:{mode:unlocked.verb?"random":"basic",index:0,deck:[]},
+ adjective:{mode:unlocked.adjective?"random":"basic",index:0,deck:[]}
+};
+let kind="verb",stage="rule",playback=0;
+const state=()=>modes[kind];
+const basic=()=>kind==="verb"?exercises.slice(0,6):exercises.slice(6);
+const group=()=>state().mode==="basic"?basic():state().deck;
+function current(){return group()[state().index];}
+function randomDeck(){
+ const previous=state().deck.at(-1);
+ const deck=[...basic(),...extraExercises[kind]];
+ for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+ if(deck[0]===previous)[deck[0],deck[1]]=[deck[1],deck[0]];
+ state().deck=deck;
+}
+function updateModeButtons(){
+ for(const [id,mode] of [["basicMode","basic"],["randomMode","random"]]){
+  const button=$(id);
+  button.hidden=!unlocked[kind];
+  button.setAttribute("aria-pressed",String(mode===state().mode));
+ }
+}
+const irregular=new Set(["ㅂ","ㅡ","ㅎ"]);
 function playSentence(){
- const clip=typeof grammarAudio==="object"&&grammarAudio[current()[0]];
+ const word=current()[0];
+ const clip=(typeof grammarAudio==="object"&&grammarAudio[word])||(typeof grammarExtraAudio==="object"&&grammarExtraAudio[word]);
  if(!clip){$("audioStatus").textContent="발음 파일을 불러오지 못했어요.";return;}
  const attempt=++playback;
  $("audioStatus").textContent="";
@@ -58,9 +88,11 @@ function playSentence(){
 }
 function render(){
  const [word,rule,correct,before,after,...wrong]=current();
- $("progress").textContent=(kind==="verb"?"동사":"형용사")+" · "+(index+1)+" / 6";
+ const {mode,index}=state();
+ $("progress").textContent=labels[kind]+" · "+(mode==="basic"?"기본":"전체 랜덤")+" · "+(index+1)+" / "+group().length;
+ updateModeButtons();
  $("prompt").textContent=stage==="rule"?"어떤 규칙을 써요?":"문장을 완성하세요.";
- $("expression").textContent=stage==="rule"?word:before+"_____ "+after;
+ $("expression").textContent=stage==="rule"?word:before+"_____ "+after+"  ("+word+")";
  const forms=[...wrong];
  forms.splice(index%3,0,correct);
  const options=stage==="rule"?["아","어","해"]:forms;
@@ -79,7 +111,7 @@ function choose(value,button,rule,correct){
   button.classList.add("wrong");
   const stem=current()[0].slice(0,-1);
   const vowel=vowelNames[Math.floor((stem.charCodeAt(stem.length-1)-0xac00)/28)%21];
-  $("feedback").textContent=stage==="rule"?(rule==="해"?"‘하다’로 끝나는 말을 확인해 보세요.":"‘"+stem.at(-1)+"’의 모음 ‘"+vowel+"’를 확인해 보세요."):"어간과 어미가 만나면 어떻게 변하는지 생각해 보세요.";
+  $("feedback").textContent=stage==="rule"?(rule==="해"?"‘하다’로 끝나는 말을 확인해 보세요.":"‘"+stem.at(-1)+"’의 모음 ‘"+vowel+"’를 확인해 보세요."):irregular.has(rule)?"‘"+stem+"’의 "+rule+"이 어떻게 바뀌는지 확인해 보세요.":"어간과 어미가 만나면 어떻게 변하는지 생각해 보세요.";
   return;
  }
  if(stage==="rule"){
@@ -92,29 +124,54 @@ function choose(value,button,rule,correct){
  const highlighted=document.createElement("strong");
  highlighted.textContent=correct;
  $("expression").replaceChildren(before,highlighted,after);
- $("feedback").textContent=index===5?"이 연습을 모두 마쳤어요.":"맞아요!";
- $("next").textContent=index===5?"다시 연습":"다음 문제";
+ const {mode,index}=state();
+ const finished=index===group().length-1;
+ const basicDone=mode==="basic"&&finished;
+ if(basicDone){
+  unlocked[kind]=true;
+  try{localStorage.setItem(storageKey,JSON.stringify(unlocked));}catch{}
+  updateModeButtons();
+ }
+ $("feedback").textContent=basicDone?"기본 6문제를 마쳤어요. 이제 전체 랜덤 연습을 시작할 수 있어요.":finished?"전체 문제를 한 번씩 풀었어요.":"맞아요!";
+ $("next").textContent=basicDone?"전체 랜덤 시작":finished?"다시 섞기":"다음 문제";
  $("next").hidden=false;
  $("listen").hidden=false;
  playSentence();
 }
 function reset(){
- ++playback;audio.pause();stage="rule";
- $("feedback").textContent="";$("audioStatus").textContent="";
+ ++playback;audio.pause();
+ if(state().mode==="random"&&!state().deck.length)randomDeck();
+ const rule=current()[1];
+ stage=irregular.has(rule)?"form":"rule";
+ $("feedback").textContent=stage==="form"?rule+" 불규칙 활용을 연습해요.":"";$("audioStatus").textContent="";
  $("next").hidden=true;$("listen").hidden=true;render();
 }
 for(const name of ["verb","adjective"]){
  $(name).addEventListener("click",()=>{
   if(kind===name)return;
-  kind=name;index=0;
+  kind=name;
   $("verb").setAttribute("aria-pressed",String(kind==="verb"));
   $("adjective").setAttribute("aria-pressed",String(kind==="adjective"));
   reset();
  });
 }
-$("next").addEventListener("click",()=>{index=(index+1)%6;reset();});
+function setMode(mode){
+ if(mode==="random"&&!unlocked[kind])return;
+ state().mode=mode;
+ state().index=0;
+ if(mode==="random")randomDeck();
+ reset();
+}
+$("next").addEventListener("click",()=>{
+ const active=state();
+ if(active.index===group().length-1){setMode("random");return;}
+ active.index++;
+ reset();
+});
+$("basicMode").addEventListener("click",()=>setMode("basic"));
+$("randomMode").addEventListener("click",()=>setMode("random"));
 $("listen").addEventListener("click",playSentence);
-render();
+reset();
 </script>
 </body>
 </html>
