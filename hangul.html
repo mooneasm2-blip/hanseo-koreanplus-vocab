@@ -501,6 +501,11 @@ button{font:inherit}
 #wordBuilder .grid{grid-template-columns:repeat(9,minmax(0,1fr))}#wordBuilder .letter{min-width:0}#wordFinals .letter:first-child{font-size:13px}#wordPreview{min-width:1.4em;text-align:center;font-size:25px}
 @media(max-width:680px){#wordBuilder .grid{grid-template-columns:repeat(7,minmax(0,1fr))}#wordBuilder .letter{min-height:36px}}
 </style>
+<style>
+.word-chooser{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 7px;margin-bottom:4px}
+.word-chooser select,.word-chooser button{min-height:36px;max-width:100%;padding:4px 8px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff;font:inherit}
+#wordHintText{margin:3px 0;font-size:14px}
+</style>
 </head>
 <body>
 
@@ -579,7 +584,13 @@ button{font:inherit}
 
   <section id="wordPanel" class="panel" aria-labelledby="wordTab" hidden>
     <div class="card word-clue">
+      <div class="word-chooser">
+        <label for="wordJump">문제</label>
+        <select id="wordJump"></select>
+        <button id="wordHint" type="button" aria-expanded="false" aria-controls="wordHintText">그림 힌트</button>
+      </div>
       <div class="word-picture" id="wordPicture" role="img"></div>
+      <p id="wordHintText" hidden></p>
       <div class="word-slots" id="wordSlots" aria-label="완성한 글자"></div>
       <p id="wordStatus" role="status">그림을 보고 글자를 하나씩 만들어 보세요.</p>
       <div class="word-actions">
@@ -607,6 +618,7 @@ button{font:inherit}
 
 <script src="./hangul-pronunciation.js"></script>
 <script src="./hangul-word-pronunciation.js"></script>
+<script src="./hangul-textbook-pronunciation.js"></script>
 <script>
 const consonants=["ㄱ","ㄴ","ㄷ","ㄹ","ㅁ","ㅂ","ㅅ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
 const vowels=["ㅏ","ㅑ","ㅓ","ㅕ","ㅗ","ㅛ","ㅜ","ㅠ","ㅡ","ㅣ"];
@@ -982,7 +994,69 @@ const wordTasks=[
   {word:"자동차",picture:"🚗",description:"바퀴 네 개가 달린 탈것"},
   {word:"해바라기",picture:"🌻",description:"해를 닮은 노란 꽃"},
   {word:"아이스크림",picture:"🍦",description:"차갑고 달콤한 간식"},
-  {word:"바나나 맛 우유",picture:"🍌🥛",description:"노란 과일 맛이 나는 하얀 음료"}
+  {word:"바나나 맛 우유",picture:"🍌🥛",description:"노란 과일 맛이 나는 하얀 음료"},
+  {"word": "오이", "picture": "🥒", "description": "초록색으로 길쭉한 채소"},
+  {"word": "가구", "picture": "🛋️🪑", "description": "집에서 사용하는 소파나 의자 같은 물건"},
+  {"word": "고기", "picture": "🥩", "description": "구워 먹는 붉은 살코기"},
+  {"word": "구두", "picture": "👞", "description": "정장과 함께 신는 가죽 신발"},
+  {"word": "나비", "picture": "🦋", "description": "색깔이 있는 날개를 펄럭이는 곤충"},
+  {"word": "다리미", "picture": "👔♨️", "description": "옷의 주름을 펴는 뜨거운 도구"},
+  {"word": "바나나", "picture": "🍌", "description": "껍질이 노랗고 길쭉한 과일"},
+  {"word": "바지", "picture": "👖", "description": "다리 두 쪽을 넣어 입는 옷"},
+  {"word": "버스", "picture": "🚌", "description": "여러 사람이 타는 대중교통"},
+  {"word": "비누", "picture": "🧼", "description": "물과 함께 쓰면 거품이 나는 세정용품"},
+  {"word": "사자", "picture": "🦁", "description": "갈기가 있는 큰 고양잇과 동물"},
+  {"word": "지도", "picture": "🗺️", "description": "장소와 길을 나타낸 그림"},
+  {"word": "하마", "picture": "🦛", "description": "물에서 지내는 입이 아주 큰 동물"},
+  {"word": "라디오", "picture": "📻", "description": "방송을 듣는 기기"},
+  {"word": "고구마", "picture": "🍠", "description": "구워 먹으면 속이 노랗고 달콤한 뿌리채소"},
+  {"word": "야구", "picture": "⚾🧢", "description": "공을 방망이로 치는 운동"},
+  {"word": "여우", "picture": "🦊", "description": "뾰족한 귀와 탐스러운 꼬리가 있는 동물"},
+  {"word": "요가", "picture": "🧘", "description": "호흡하면서 여러 자세를 취하는 운동"},
+  {"word": "기차", "picture": "🚆", "description": "철길 위를 달리는 교통수단"},
+  {"word": "고추", "picture": "🌶️", "description": "길쭉하고 매운 빨간 채소"},
+  {"word": "버터", "picture": "🧈", "description": "빵에 발라 먹는 노란 유지 식품"},
+  {"word": "우표", "picture": "✉️📮", "description": "편지를 보낼 때 봉투에 붙이는 작은 표"},
+  {"word": "치마", "picture": "👗", "description": "허리에서 아래로 내려오는 옷"},
+  {"word": "치즈", "picture": "🧀", "description": "우유로 만든 노랗고 고소한 음식"},
+  {"word": "카드", "picture": "💳", "description": "돈을 낼 때 쓰는 네모난 플라스틱"},
+  {"word": "커피", "picture": "☕", "description": "볶은 원두로 만든 음료"},
+  {"word": "쿠키", "picture": "🍪", "description": "작고 바삭한 구운 과자"},
+  {"word": "토마토", "picture": "🍅", "description": "동그랗고 빨간 열매 채소"},
+  {"word": "파도", "picture": "🌊🏄", "description": "바닷물이 솟아올랐다 내려오는 움직임"},
+  {"word": "포도", "picture": "🍇", "description": "작은 알이 한 송이에 모여 있는 과일"},
+  {"word": "피자", "picture": "🍕", "description": "둥글고 넓은 반죽에 여러 재료를 올려 굽는 음식"},
+  {"word": "도끼", "picture": "🪓", "description": "나무를 쪼개는 날이 달린 도구"},
+  {"word": "코끼리", "picture": "🐘", "description": "코가 길고 몸집이 큰 동물"},
+  {"word": "토끼", "picture": "🐇", "description": "귀가 길고 깡충 뛰는 동물"},
+  {"word": "돼지", "picture": "🐖", "description": "코가 둥글고 꼬리가 말린 동물"},
+  {"word": "의사", "picture": "🧑‍⚕️", "description": "아픈 사람을 진료하는 사람"},
+  {"word": "의자", "picture": "🪑", "description": "사람이 앉는 데 쓰는 가구"},
+  {"word": "카메라", "picture": "📷", "description": "사진을 찍는 기기"},
+  {"word": "키위", "picture": "🥝", "description": "갈색 껍질 안에 초록색 과육이 있는 과일"},
+  {"word": "수박", "picture": "🍉", "description": "겉은 초록색이고 속은 빨간 큰 과일"},
+  {"word": "약", "picture": "💊", "description": "아플 때 먹거나 바르는 것"},
+  {"word": "산", "picture": "⛰️", "description": "땅이 높게 솟은 곳"},
+  {"word": "레몬", "picture": "🍋", "description": "노랗고 신맛이 나는 과일"},
+  {"word": "신문", "picture": "📰", "description": "뉴스를 인쇄한 종이"},
+  {"word": "꽃", "picture": "🌷", "description": "식물에서 피어나는 색깔 있는 부분"},
+  {"word": "물", "picture": "💧", "description": "목이 마를 때 마시는 투명한 액체"},
+  {"word": "딸기", "picture": "🍓", "description": "작고 빨갛고 겉에 씨가 보이는 과일"},
+  {"word": "김치", "picture": "🥬🌶️", "description": "배추에 매운 양념을 넣어 담근 한국 음식"},
+  {"word": "컴퓨터", "picture": "🖥️", "description": "화면과 키보드 등을 사용하는 기기"},
+  {"word": "집", "picture": "🏠", "description": "사람이 살고 쉬는 곳"},
+  {"word": "밥", "picture": "🍚", "description": "쌀을 익혀 만든 음식"},
+  {"word": "공", "picture": "⚽", "description": "차거나 던질 수 있는 둥근 물건"},
+  {"word": "가방", "picture": "👜", "description": "물건을 넣어 들고 다니는 것"},
+  {"word": "구름", "picture": "☁️", "description": "하늘에 떠 있는 하얗거나 회색인 덩어리"},
+  {"word": "자전거", "picture": "🚲", "description": "페달을 밟아 움직이는 두 바퀴 탈것"},
+  {"word": "강아지", "picture": "🐶", "description": "어린 개"},
+  {"word": "가족", "picture": "👪", "description": "부모와 자녀 등 가까운 사이인 사람들"},
+  {"word": "전화", "picture": "📞", "description": "멀리 있는 사람과 목소리로 이야기하는 것"},
+  {"word": "생일", "picture": "🎂🎉", "description": "태어난 날을 해마다 기념하는 날"},
+  {"word": "버섯", "picture": "🍄", "description": "우산 같은 모양으로 자라는 식재료"},
+  {"word": "공원", "picture": "🏞️", "description": "사람들이 산책하고 쉬는 공공 장소"},
+  {"word": "등산", "picture": "🥾⛰️", "description": "산에 올라가는 활동"}
 ];
 const finalLetters=["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
 const stepNames=["자음","모음","받침"];
@@ -1033,6 +1107,10 @@ function resetWord(){
   const task=wordTasks[wordTaskIndex];
   $("wordPicture").textContent=task.picture;
   $("wordPicture").setAttribute("aria-label",task.description);
+  $("wordJump").value=String(wordTaskIndex);
+  $("wordHintText").textContent=task.description;
+  $("wordHintText").hidden=true;
+  $("wordHint").setAttribute("aria-expanded","false");
   $("wordStatus").textContent="그림을 보고 첫 글자를 만들어 보세요.";
   renderWordBuilder();
 }
@@ -1077,6 +1155,24 @@ $("wordListen").addEventListener("click",()=>speakText(wordTasks[wordTaskIndex].
 $("wordNext").addEventListener("click",()=>{
   wordTaskIndex=(wordTaskIndex+1)%wordTasks.length;
   resetWord();
+});
+const wordJump=$("wordJump");
+for(const [label,first,last] of [["기존 연습",0,10],["교재 연습",10,wordTasks.length]]){
+  const group=document.createElement("optgroup");
+  group.label=label;
+  for(let i=first;i<last;i++){
+    group.appendChild(new Option((i+1)+" / "+wordTasks.length,String(i)));
+  }
+  wordJump.appendChild(group);
+}
+wordJump.addEventListener("change",()=>{
+  wordTaskIndex=Number(wordJump.value);
+  resetWord();
+});
+$("wordHint").addEventListener("click",()=>{
+  const hint=$("wordHintText");
+  hint.hidden=!hint.hidden;
+  $("wordHint").setAttribute("aria-expanded",String(!hint.hidden));
 });
 $("wordTab").addEventListener("click",()=>switchMode("word"));
 resetWord();
