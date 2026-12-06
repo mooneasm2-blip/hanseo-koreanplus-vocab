@@ -1,0 +1,4 @@
+.practice-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:min(100%,640px);margin:0 auto;padding:6px 8px;box-sizing:border-box}
+.practice-nav a{display:grid;place-items:center;min-width:0;min-height:44px;padding:4px 2px;border:1px solid #b6cec8;border-radius:9px;background:#fff;color:#173f38;text-align:center;text-decoration:none;font:700 clamp(12px,3.4vw,15px)/1.25 system-ui,sans-serif;overflow-wrap:anywhere}
+.practice-nav a[aria-current="page"]{background:#145f4f;color:#fff;border-color:#145f4f}
+.practice-nav a:focus-visible{outline:3px solid #bf6500;outline-offset:2px}
