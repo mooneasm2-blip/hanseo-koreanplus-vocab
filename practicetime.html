@@ -224,6 +224,12 @@ main{padding:3px 10px 8px}header{margin:0 0 5px}h1{font-size:clamp(19px,5.7vw,25
 .footer-hint{margin-top:5px;font-size:11px}
 }</style>
 <link rel="stylesheet" href="./practice-navigation.css">
+<style>
+.speak-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;margin:0 0 8px}
+.speak-row h2{margin:0}.speak-row button{min-height:44px;padding:4px 10px;font-size:14px}
+#numberAudioStatus{margin:0;text-align:center;font-size:13px}
+@media(max-width:800px){.speak-row{margin-bottom:4px;gap:3px 6px}.speak-row button{padding:3px 6px;font-size:12px}}
+</style>
 </head>
 
 <body>
@@ -288,7 +294,8 @@ main{padding:3px 10px 8px}header{margin:0 0 5px}h1{font-size:clamp(19px,5.7vw,25
 
     <div>
 
-        <h2>몇 시 몇 분이에요?</h2>
+        <div class="speak-row"><h2>몇 시 몇 분이에요?</h2><button type="button" id="speakNumber">🔊 발음 듣기</button></div>
+<p id="numberAudioStatus" role="status"></p>
 
         <div class="digital">
             <span id="hour">1</span>:
@@ -329,6 +336,7 @@ main{padding:3px 10px 8px}header{margin:0 0 5px}h1{font-size:clamp(19px,5.7vw,25
 
 </main>
 
+<script src="./numbers-pronunciation.js"></script>
 <script>
 
 const ns = "http://www.w3.org/2000/svg";
@@ -420,6 +428,8 @@ for(let m=0;m<60;m+=5){
 /* 화면 표시 */
 
 function render(){
+stopNumberPronunciation();
+el("numberAudioStatus").textContent="";
 
     const total=index*step;
 
@@ -518,6 +528,12 @@ document.addEventListener(
     }
 );
 
+el("speakNumber").addEventListener("click",()=>{
+  const hour=Number(el("hour").textContent);
+  const minute=Number(el("minute").textContent);
+  const keys=minute?["h"+hour,"n"+minute]:["h"+hour];
+  speakNumberParts(keys,el("numberAudioStatus"));
+});
 render();
 
 </script>
