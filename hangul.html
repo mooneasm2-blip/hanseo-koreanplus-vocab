@@ -574,6 +574,7 @@ button{font:inherit}
   </footer>
 </main>
 
+<script src="./hangul-pronunciation.js"></script>
 <script>
 const consonants=["ㄱ","ㄴ","ㄷ","ㄹ","ㅁ","ㅂ","ㅅ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
 const vowels=["ㅏ","ㅑ","ㅓ","ㅕ","ㅗ","ㅛ","ㅜ","ㅠ","ㅡ","ㅣ"];
@@ -671,6 +672,7 @@ function placePart(element,coords){
 }
 
 function prepareSelection(){
+  stopPronunciation();
   cancelMotion();
   revealed=false;
   $("speakBtn").disabled=true;
@@ -724,6 +726,7 @@ function combine(){
   cancelMotion();
   const layout=positions();
   const made=syllable(selectedC,selectedV);
+  const readyToPlay=preparePronunciation(made);
   revealed=false;
   $("combineBtn").disabled=true;
   $("speakBtn").disabled=true;
@@ -759,11 +762,12 @@ function combine(){
     $("combineBtn").disabled=false;
     $("speakBtn").disabled=false;
     $("randomBtn").textContent="🎲 다음 조합";
+    playCombined(readyToPlay,made);
   },reduced?20:1150);
 }
 
 function randomSelection(){
-  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+  stopPronunciation();
   let nextC;
   let nextV;
   let nextKey;
@@ -786,25 +790,46 @@ function randomSelection(){
   $("info").textContent="랜덤 조합입니다. 어떤 글자가 될까요? 먼저 말해 보세요.";
 }
 
-function koreanVoice(){
-  const voices=window.speechSynthesis?window.speechSynthesis.getVoices():[];
-  return voices.find(voice=>voice.lang.toLowerCase()==="ko-kr")||voices.find(voice=>voice.lang.toLowerCase().startsWith("ko"))||null;
+const audioPlayer=new Audio();
+let audioContext;
+let activeSource;
+function stopPronunciation(){
+  audioPlayer.pause();
+  if(activeSource){activeSource.stop();activeSource=null;}
 }
-
+function preparePronunciation(text){
+  const clip=window.hangulAudioClips?.[text];
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!clip||!AudioContextClass)return Promise.resolve(null);
+  try{
+    audioContext ||= new AudioContextClass();
+    // Resume while handling the combine tap so mobile browsers allow later playback.
+    const resumed=audioContext.resume();
+    const bytes=Uint8Array.from(atob(clip),char=>char.charCodeAt(0));
+    return Promise.all([resumed,audioContext.decodeAudioData(bytes.buffer)])
+      .then(([,buffer])=>buffer,()=>null);
+  }catch{return Promise.resolve(null);}
+}
+async function playCombined(ready,text){
+  const buffer=await ready;
+  if(!revealed||$("learnPanel").hidden||syllable(selectedC,selectedV)!==text)return;
+  if(!buffer){speakText(text,$("info"));return;}
+  stopPronunciation();
+  const source=audioContext.createBufferSource();
+  source.buffer=buffer;
+  source.connect(audioContext.destination);
+  source.onended=()=>{if(activeSource===source)activeSource=null;};
+  activeSource=source;
+  source.start();
+}
 function speakText(text,statusElement){
-  if(!("speechSynthesis" in window)){
-    statusElement.textContent="이 브라우저에서는 발음 듣기를 지원하지 않습니다.";
-    statusElement.classList.remove("success","good");
-    return;
-  }
-  window.speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang="ko-KR";
-  utterance.rate=.78;
-  const voice=koreanVoice();
-  if(voice)utterance.voice=voice;
-  utterance.onerror=()=>{statusElement.textContent="발음을 재생하지 못했습니다. 기기의 한국어 음성을 확인하세요.";};
-  window.speechSynthesis.speak(utterance);
+  const clip=window.hangulAudioClips?.[text];
+  stopPronunciation();
+  if(!clip){statusElement.textContent="발음 파일을 불러오지 못했습니다.";return;}
+  audioPlayer.src="data:audio/mpeg;base64,"+clip;
+  audioPlayer.play().catch(()=>{
+    statusElement.textContent="발음을 재생하지 못했습니다. 발음 듣기 버튼을 다시 눌러 주세요.";
+  });
 }
 
 function speak(){
@@ -812,7 +837,7 @@ function speak(){
 }
 
 function resetAll(){
-  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+  stopPronunciation();
   cancelMotion();
   selectedC=null;
   selectedV=null;
@@ -838,6 +863,7 @@ function resetAll(){
 }
 
 function switchMode(mode){
+  stopPronunciation();
   const learning=mode==="learn";
   $("learnPanel").hidden=!learning;
   $("practicePanel").hidden=learning;
