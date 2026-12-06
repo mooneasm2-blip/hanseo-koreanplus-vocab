@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수량과 단위 연습 · 한서대 한국어</title>
+<link rel="stylesheet" href="./practice-navigation.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff6f2;color:#213b36;font:16px/1.5 system-ui,sans-serif}main{max-width:690px;margin:auto;padding:16px}h1{font-size:clamp(25px,6vw,37px);line-height:1.2;margin:5px 0 6px}p{margin:0}header p{color:#405e54;margin-bottom:12px}button,a{touch-action:manipulation}button{font:inherit;border:1px solid #aac4b9;border-radius:9px;background:#fff;color:#173e35;padding:5px 9px;min-height:44px;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #9f5200;outline-offset:2px}button:disabled{opacity:.55;cursor:default}.panel{background:#fff;border:1px solid #bad2c7;border-radius:14px;padding:11px;margin:9px 0}.objects{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;background:#e0efe7}.object{width:clamp(56px,15vw,83px);height:clamp(56px,15vw,83px);border-radius:10px;background:#fff7e7;display:grid;place-items:center}.emoji{font-size:clamp(30px,8vw,51px);line-height:1}.group{border:0;padding:0;margin:0 0 9px;min-width:0}.group:last-of-type{margin-bottom:0}legend{font-weight:750;padding:0;margin-bottom:4px}.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.number-choices,.unit-choices{grid-template-columns:repeat(6,minmax(0,1fr))}.choices button{padding-inline:2px;overflow-wrap:anywhere}.words button{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}.mini{display:inline-grid;place-items:center;width:21px;height:22px;line-height:1;flex:none}.mini .emoji{font-size:17px}.selected{background:#deeee6;border:2px solid #207052}.wrong{border-color:#ac4450;background:white;box-shadow:inset 0 0 0 1px #ac4450}.correct{border-color:#287347;background:#d8efdf}.bottom{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.primary{background:#14614f;border-color:#14614f;color:#fff;font-weight:700}.feedback{flex:1;min-width:150px;min-height:24px}.feedback strong{font-size:clamp(18px,5vw,25px);color:#156442}.example{margin-top:7px;color:#405e54}summary{cursor:pointer;color:#254e42;font-weight:650}.art{display:block;position:relative;width:1em;height:1em;font-size:clamp(32px,9vw,54px)}.mini .art{font-size:18px}.art:before,.art:after{position:absolute;content:""}.coffee:before,.juice:before{width:.64em;height:.66em;left:.16em;top:.17em;border:2px solid #774d37;border-radius:.08em .08em .16em .16em;background:linear-gradient(#ffefcc 15%,#a45d38 17%,#753b27 87%)}.coffee:after{width:.21em;height:.27em;border:2px solid #774d37;border-left:0;left:.84em;top:.35em;border-radius:0 50% 50% 0}.juice:before{background:linear-gradient(#fff5df 12%,#ffae38 13%,#ec781a 95%);border-color:#b75b00}.juice:after{height:.48em;width:.06em;left:.63em;top:0;background:#cc424b;transform:rotate(10deg)}.kimbap:before{inset:.36em -.04em .23em -.04em;background:#263b33;border-radius:.14em;transform:rotate(-22deg)}.kimbap:after{width:.4em;height:.4em;right:-.04em;top:.21em;border:2px solid #24342f;border-radius:50%;background:radial-gradient(circle,#ee9a43 23%,#588648 29%,#f8dfa4 34%,#fff8eb 54%)}.bibimbap:before{inset:.45em .04em .12em;background:#8c4c37;border-radius:0 0 44% 44%}.bibimbap:after{inset:.24em .04em .43em;background:radial-gradient(ellipse at center,#f2a51f 13%,#fff6cd 15%,#fff6cd 26%,transparent 28%),conic-gradient(#54864a 25%,#d85b38 25% 50%,#d99140 50% 75%,#72a563 75%);border:2px solid #8c4c37;border-radius:50%}.cola:before{inset:.12em .24em .09em;background:linear-gradient(#ebd9d4 8%,#bb263b 9% 43%,#fff1d7 44% 55%,#b82236 56% 90%,#e6d5cc 91%);border:1px solid #841b31;border-radius:.12em}.bottle:before{inset:.27em .23em .08em;background:linear-gradient(#cee9ec 20%,#5b93ba 21% 56%,#a6d9d5 57%);border:1px solid #42718a;border-radius:.15em .15em .08em .08em}.bottle:after{inset:.1em .38em .68em;border-radius:.04em;background:#2d657e}.desk:before{inset:.29em .08em .47em;background:#b97b43;border-radius:.06em;border-bottom:.08em solid #80532f}.desk:after{inset:.51em .16em .09em;border-inline:.09em solid #80532f}.eraser:before{inset:.30em .10em;background:linear-gradient(90deg,#df7191 53%,#80b6d0 54%);border:1px solid #a95470;border-radius:.07em;transform:rotate(-24deg)}.chair:before{inset:.09em .21em .36em;background:#c99954;border-radius:.1em;border-bottom:.14em solid #a26938}.chair:after{inset:.64em .3em .09em;border-inline:.075em solid #80532f}
+@media(max-width:370px){main{padding:9px}.panel{padding:8px}.choices button{font-size:14px}.objects{gap:5px}}
+</style>
+</head>
+<body>
+<nav class="practice-nav" aria-label="한국어 학습 도구">
+<a href="./index.html">홈</a><a href="./hangul.html">한글</a><a href="./vocabulary.html#supplement">부가학습</a><a href="./practicedate.html">날짜</a><a href="./practicetime.html">시간</a>
+</nav>
+<main>
+<header><h1>수량과 단위</h1><p>그림을 세고 이름, 수, 단위를 고르세요.</p></header>
+<div class="panel objects" id="objects" role="group" aria-label="세어 볼 그림"></div>
+<form class="panel" id="quiz">
+<fieldset class="group"><legend>무엇이에요?</legend><div class="choices words" id="word"></div></fieldset>
+<fieldset class="group"><legend>몇이에요?</legend><div class="choices number-choices" id="number"></div></fieldset>
+<fieldset class="group"><legend>어떤 단위를 써요?</legend><div class="choices unit-choices" id="unit"></div></fieldset>
+<div class="bottom">
+<button type="submit" class="primary" id="check" disabled>정답 확인</button>
+<button type="button" id="next">다른 문제</button>
+<p id="feedback" class="feedback" role="status"></p>
+</div>
+</form>
+<details class="panel"><summary>단위 보기</summary><p class="example">잔 · 컵에 담긴 음료 / 병 · 병에 담긴 음료 / 캔 · 캔에 담긴 음료 / 그릇 · 그릇에 담긴 음식 / 줄 · 자르기 전의 김밥 / 권 · 책, 공책 / 자루 · 연필, 볼펜 / 개 · 과일, 지우개, 가구</p></details>
+</main>
+<script>
+const items=[
+ ["커피","잔","coffee","음식"],["주스","잔","juice","음식"],["밥","그릇","🍚","음식"],["비빔밥","그릇","bibimbap","음식"],["김밥","줄","kimbap","음식"],["콜라","캔","cola","음식"],["음료수","병","bottle","음식"],
+ ["사과","개","🍎","과일"],["바나나","개","🍌","과일"],["딸기","개","🍓","과일"],["오렌지","개","🍊","과일"],["수박","개","🍉","과일"],
+ ["책","권","📕","문구"],["공책","권","📓","문구"],["연필","자루","✏️","문구"],["볼펜","자루","🖊️","문구"],["지우개","개","eraser","문구"],
+ ["책상","개","desk","가구"],["의자","개","chair","가구"],["소파","개","🛋️","가구"]
+];
+const numbers=["한","두","세","네","다섯","여섯"];
+const units=["잔","병","캔","그릇","줄","권","자루","개"];
+const $=id=>document.getElementById(id);
+const shuffled=list=>{
+ const result=[...list];
+ for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
+ return result;
+};
+let bag=[],item,count,answer,selection,solved,choices;
+function art(icon){
+ const span=document.createElement("span");
+ span.setAttribute("aria-hidden","true");
+ if(/^[a-z]+$/.test(icon))span.className="art "+icon;
+ else{span.className="emoji";span.textContent=icon;}
+ return span;
+}
+function choicesFor(item){
+ const same=shuffled(items.filter(other=>other!==item&&other[3]===item[3]));
+ const others=shuffled(items.filter(other=>other[3]!==item[3]));
+ return {
+  word:shuffled([item,...same.concat(others).slice(0,3)]),
+  number:numbers,
+  unit:shuffled([item[1],...shuffled(units.filter(unit=>unit!==item[1])).slice(0,5)])
+ };
+}
+function renderChoices(){
+ for(const group of ["word","number","unit"]){
+  $(group).replaceChildren(...choices[group].map(option=>{
+   const value=group==="word"?option[0]:option;
+   const button=document.createElement("button");
+   button.type="button";
+   button.setAttribute("aria-pressed",String(selection[group]===value));
+   button.dataset.choice=value;
+   button.textContent=value;
+   if(group==="word"){
+    const mini=document.createElement("span");
+    mini.className="mini";
+    mini.append(art(option[2]));
+    button.prepend(mini);
+   }
+   button.addEventListener("click",()=>choose(group,value));
+   return button;
+  }));
+ }
+}
+function choose(group,value){
+ if(solved)return;
+ selection[group]=value;
+ for(const button of $(group).children){
+  const current=button.dataset.choice===value;
+  button.setAttribute("aria-pressed",String(current));
+  button.classList.toggle("selected",current);
+  button.classList.remove("wrong");
+ }
+ $("feedback").textContent="";
+ $("check").disabled=Object.keys(selection).length!==3;
+}
+function start(){
+ const previous=item;
+ if(!bag.length){
+  bag=shuffled(items);
+  if(bag.at(-1)===previous)[bag[0],bag[bag.length-1]]=[bag.at(-1),bag[0]];
+ }
+ item=bag.pop();
+ count=1+Math.floor(Math.random()*numbers.length);
+ answer={word:item[0],number:numbers[count-1],unit:item[1]};
+ selection={};solved=false;
+ choices=choicesFor(item);
+ $("objects").replaceChildren(...Array.from({length:count},()=>{
+  const box=document.createElement("div");
+  box.className="object";
+  box.setAttribute("role","img");
+  box.setAttribute("aria-label",item[0]);
+  box.append(art(item[2]));
+  return box;
+ }));
+ $("feedback").textContent="";
+ $("check").disabled=true;
+ $("next").textContent="다른 문제";
+ renderChoices();
+}
+$("quiz").addEventListener("submit",event=>{
+ event.preventDefault();
+ if(solved||Object.keys(selection).length!==3)return;
+ const wrong=Object.keys(answer).filter(group=>selection[group]!==answer[group]);
+ for(const group of Object.keys(answer)){
+  const button=[...$(group).children].find(choice=>choice.dataset.choice===selection[group]);
+  button.classList.toggle("wrong",wrong.includes(group));
+  button.classList.toggle("correct",!wrong.includes(group));
+ }
+ if(wrong.length){
+  $("feedback").textContent="붉은 부분을 다시 생각해 보세요.";
+  return;
+ }
+ solved=true;
+ $("check").disabled=true;
+ for(const button of document.querySelectorAll(".choices button"))button.disabled=true;
+ const phrase=document.createElement("strong");
+ phrase.textContent=Object.values(answer).join(" ");
+ $("feedback").replaceChildren(phrase);
+ $("next").textContent="다음 문제";
+});
+$("next").addEventListener("click",start);
+start();
+</script>
+</body>
+</html>

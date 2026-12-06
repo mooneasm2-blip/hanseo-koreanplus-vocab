@@ -11,6 +11,10 @@
 @media(prefers-reduced-motion:reduce){.correct-mark{animation:none}}progress{width:100%;accent-color:#145f4f}details{margin:12px 0}input{width:min(100%,270px);min-height:44px;border:1px solid #aac8be;border-radius:8px;padding:6px 10px}small{display:block;margin-top:12px}
  .unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.unit-grid .panel{min-width:0}.unit-grid button{width:100%;text-align:left}.unit-grid h2{margin-bottom:4px}.unit-grid p{overflow-wrap:anywhere}.breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.section-card{margin-top:18px}
 @media(min-width:650px){.unit-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.vocab-tabs{max-width:820px;margin:0 auto;padding:6px 18px 0;display:flex;gap:8px}
+.vocab-tabs a,.supplement-link{display:inline-block;padding:8px 13px;border:1px solid #aac8be;border-radius:10px;background:#fff;color:#173f38;text-decoration:none}
+.vocab-tabs a[aria-current],.supplement-link{background:#145f4f;color:white}
+#supplement h1{margin-bottom:12px}#supplement p{margin-bottom:14px}
 </style>
 <link rel='stylesheet' href='./practice-navigation.css'>
 </head><body>
@@ -22,7 +26,29 @@
   <a href="./practicedate.html">날짜</a>
   <a href="./practicetime.html">시간</a>
 </nav>
+<nav class="vocab-tabs" aria-label="1A 학습 메뉴">
+  <a id="vocabTab" href="#units" aria-current="page">어휘 학습</a>
+  <a id="supplementTab" href="#supplement">부가학습</a>
+</nav>
 <main id="app"></main>
+<main id="supplement" hidden>
+  <section class="panel">
+    <h1>수량과 단위</h1>
+    <p>그림을 세고 물건 이름, 수, 단위를 골라요.</p>
+    <a class="supplement-link" href="./quantity.html">수량과 단위 연습</a>
+  </section>
+</main>
+<script>
+function showVocabularyTab(){
+ const isSupplement=location.hash==="#supplement";
+ document.getElementById("app").hidden=isSupplement;
+ document.getElementById("supplement").hidden=!isSupplement;
+ document.getElementById(isSupplement?"supplementTab":"vocabTab").setAttribute("aria-current","page");
+ document.getElementById(isSupplement?"vocabTab":"supplementTab").removeAttribute("aria-current");
+}
+addEventListener("hashchange",showVocabularyTab);
+showVocabularyTab();
+</script>
 <script src="./vocabulary.js"></script>
 <script src="./pronunciation.js"></script>
 <script>
