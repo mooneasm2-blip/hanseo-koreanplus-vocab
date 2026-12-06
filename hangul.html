@@ -492,14 +492,24 @@ button{font:inherit}
 @media(max-height:700px){.hero p,.label-row .hint{display:none}.demo-card{position:relative}.demo-card .type-badge{position:absolute;top:5px;right:6px;z-index:1}.demo-card .stage{height:94px}.letter{min-height:33px}.label-row{min-height:0;margin-bottom:2px}.card{margin-bottom:4px}.mode-tab{padding-block:6px}}
 }</style>
 <link rel="stylesheet" href="./practice-navigation.css">
+<style>
+#wordPanel [hidden]{display:none!important}.word-clue{text-align:center}.word-picture{font-size:clamp(40px,11vw,73px);line-height:1.2}
+.word-slots,.word-actions,.word-steps{display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}
+.word-slots{margin:7px 0}.word-slots span{display:grid;place-items:center;width:clamp(35px,10vw,52px);height:clamp(41px,12vw,57px);border:1px solid var(--line);border-radius:8px;font-size:clamp(22px,7vw,34px);font-weight:800;background:white}.word-slots .current{border:2px solid var(--violet)}
+#wordStatus{margin:5px 0 8px}.word-actions{margin-top:6px}.word-actions .action{min-width:0;min-height:40px}.word-steps{margin-bottom:7px}
+.word-steps button{min-height:38px;min-width:62px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font:inherit;cursor:pointer}.word-steps button[aria-pressed=true]{background:var(--violet);color:white}
+#wordBuilder .grid{grid-template-columns:repeat(9,minmax(0,1fr))}#wordBuilder .letter{min-width:0}#wordFinals .letter:first-child{font-size:13px}#wordPreview{min-width:1.4em;text-align:center;font-size:25px}
+@media(max-width:680px){#wordBuilder .grid{grid-template-columns:repeat(7,minmax(0,1fr))}#wordBuilder .letter{min-height:36px}}
+</style>
 </head>
 <body>
 
 <nav class="practice-nav" aria-label="한국어 학습 도구">
-  <a href="./hangul.html" aria-current="page">한글연습</a>
-  <a href="./practicetime.html">시간연습</a>
-  <a href="./practicedate.html">날짜연습</a>
-  <a href="./index.html">단어연습</a>
+  <a href="./index.html">홈</a>
+  <a href="./hangul.html" aria-current="page">한글</a>
+  <a href="./vocabulary.html">1A 어휘</a>
+  <a href="./practicedate.html">날짜</a>
+  <a href="./practicetime.html">시간</a>
 </nav>
 
 <main class="wrap">
@@ -511,6 +521,7 @@ button{font:inherit}
   <nav class="mode-tabs" aria-label="학습 모드 선택">
     <button class="mode-tab active" id="learnTab" type="button" aria-selected="true">배우기</button>
     <button class="mode-tab" id="practiceTab" type="button" aria-selected="false">연습하기</button>
+    <button class="mode-tab" id="wordTab" type="button" aria-selected="false">단어 만들기</button>
   </nav>
 
   <section id="learnPanel" class="panel" aria-labelledby="learnTab">
@@ -566,6 +577,32 @@ button{font:inherit}
     </div>
   </section>
 
+  <section id="wordPanel" class="panel" aria-labelledby="wordTab" hidden>
+    <div class="card word-clue">
+      <div class="word-picture" id="wordPicture" role="img"></div>
+      <div class="word-slots" id="wordSlots" aria-label="완성한 글자"></div>
+      <p id="wordStatus" role="status">그림을 보고 글자를 하나씩 만들어 보세요.</p>
+      <div class="word-actions">
+        <button id="wordListen" class="action" type="button" disabled>🔊 단어 듣기</button>
+        <button id="wordNext" class="action" type="button">다른 그림</button>
+      </div>
+    </div>
+    <div class="card" id="wordBuilder">
+      <div class="word-steps" aria-label="글자 구성">
+        <button type="button" data-word-step="0">자음</button>
+        <button type="button" data-word-step="1">모음</button>
+        <button type="button" data-word-step="2">받침</button>
+      </div>
+      <div id="wordInitials" class="grid" aria-label="첫 자음"></div>
+      <div id="wordVowels" class="grid" aria-label="모음" hidden></div>
+      <div id="wordFinals" class="grid" aria-label="받침" hidden></div>
+      <div class="word-actions">
+        <strong id="wordPreview" aria-label="조합한 글자"></strong>
+        <button id="wordConfirm" class="action primary" type="button" disabled>글자 넣기</button>
+      </div>
+    </div>
+  </section>
+
   <footer class="signature" aria-label="제작자 SY Choi">
     <span class="signature-star" aria-hidden="true">✦</span>
     <span>Made by</span>
@@ -575,6 +612,7 @@ button{font:inherit}
 </main>
 
 <script src="./hangul-pronunciation.js"></script>
+<script src="./hangul-word-pronunciation.js"></script>
 <script>
 const consonants=["ㄱ","ㄴ","ㄷ","ㄹ","ㅁ","ㅂ","ㅅ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
 const vowels=["ㅏ","ㅑ","ㅓ","ㅕ","ㅗ","ㅛ","ㅜ","ㅠ","ㅡ","ㅣ"];
@@ -866,12 +904,16 @@ function switchMode(mode){
   stopPronunciation();
   const learning=mode==="learn";
   $("learnPanel").hidden=!learning;
-  $("practicePanel").hidden=learning;
+  const practicing=mode==="practice";
+  $("practicePanel").hidden=!practicing;
+  $("wordPanel").hidden=mode!=="word";
+  $("wordTab").classList.toggle("active",mode==="word");
+  $("wordTab").setAttribute("aria-selected",String(mode==="word"));
   $("learnTab").classList.toggle("active",learning);
-  $("practiceTab").classList.toggle("active",!learning);
+  $("practiceTab").classList.toggle("active",practicing);
   $("learnTab").setAttribute("aria-selected",String(learning));
-  $("practiceTab").setAttribute("aria-selected",String(!learning));
-  if(!learning&&!question)newQuestion();
+  $("practiceTab").setAttribute("aria-selected",String(practicing));
+  if(practicing&&!question)newQuestion();
 }
 
 function shuffle(items){
@@ -936,6 +978,114 @@ $("learnTab").addEventListener("click",()=>switchMode("learn"));
 $("practiceTab").addEventListener("click",()=>switchMode("practice"));
 $("nextBtn").addEventListener("click",newQuestion);
 resetAll();
+const wordTasks=[
+  {word:"나무",picture:"🌳",description:"잎이 무성한 식물"},
+  {word:"바다",picture:"🌊",description:"파도가 치는 곳"},
+  {word:"오리",picture:"🦆",description:"물 위에 떠 있는 새"},
+  {word:"우유",picture:"🥛",description:"컵에 담긴 하얀 음료"},
+  {word:"모자",picture:"🧢",description:"머리에 쓰는 물건"},
+  {word:"연필",picture:"✏️",description:"글씨를 쓰고 지울 수 있는 학용품"},
+  {word:"자동차",picture:"🚗",description:"바퀴 네 개가 달린 탈것"},
+  {word:"해바라기",picture:"🌻",description:"해를 닮은 노란 꽃"},
+  {word:"아이스크림",picture:"🍦",description:"차갑고 달콤한 간식"},
+  {word:"바나나 맛 우유",picture:"🍌🥛",description:"노란 과일 맛이 나는 하얀 음료"}
+];
+const finalLetters=["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+const stepNames=["자음","모음","받침"];
+const wordGrids=["wordInitials","wordVowels","wordFinals"].map($);
+const wordSteps=[...document.querySelectorAll("[data-word-step]")];
+let wordTaskIndex=0, wordBuilt=[], wordPieces=[null,null,null], wordStep=0;
+function wordTarget(){
+  return wordTasks[wordTaskIndex].word.replaceAll(" ","");
+}
+function combinedWordLetter(){
+  const [initial,vowel,final]=wordPieces;
+  if(initial===null||vowel===null||final===null)return "";
+  return String.fromCharCode(syllable(initial,vowel).charCodeAt(0)+finalLetters.indexOf(final));
+}
+function renderWordBuilder(){
+  const full=wordBuilt.length===wordTarget().length;
+  $("wordBuilder").hidden=full;
+  $("wordListen").disabled=!full;
+  wordGrids.forEach((grid,i)=>{
+    grid.hidden=i!==wordStep;
+    [...grid.children].forEach((button,j)=>{
+      const choices=[unicodeInitials,unicodeVowels,finalLetters][i];
+      const selected=choices[j]===wordPieces[i];
+      button.classList.toggle("selected",selected);
+      button.setAttribute("aria-pressed",String(selected));
+    });
+  });
+  wordSteps.forEach((button,i)=>{
+    button.setAttribute("aria-pressed",String(i===wordStep));
+    const value=wordPieces[i];
+    button.textContent=value===null?stepNames[i]:value||"받침 없음";
+  });
+  const combined=combinedWordLetter();
+  $("wordPreview").textContent=combined||"";
+  $("wordConfirm").disabled=full||!combined;
+  $("wordSlots").replaceChildren(...[...wordTarget()].map((_,index)=>{
+    const span=document.createElement("span");
+    span.textContent=wordBuilt[index]||"";
+    span.classList.toggle("current",index===wordBuilt.length);
+    return span;
+  }));
+}
+function resetWord(){
+  stopPronunciation();
+  wordBuilt=[];
+  wordPieces=[null,null,null];
+  wordStep=0;
+  const task=wordTasks[wordTaskIndex];
+  $("wordPicture").textContent=task.picture;
+  $("wordPicture").setAttribute("aria-label",task.description);
+  $("wordStatus").textContent="그림을 보고 첫 글자를 만들어 보세요.";
+  renderWordBuilder();
+}
+function chooseWordPiece(step,value){
+  wordPieces[step]=value;
+  wordStep=Math.min(2,step+1);
+  renderWordBuilder();
+}
+function confirmWordLetter(){
+  const letter=combinedWordLetter();
+  if(!letter)return;
+  if(letter!==wordTarget()[wordBuilt.length]){
+    $("wordStatus").textContent="이 칸에 들어갈 글자를 다시 생각해 보세요.";
+    return;
+  }
+  wordBuilt.push(letter);
+  wordPieces=[null,null,null];
+  wordStep=0;
+  renderWordBuilder();
+  const full=wordBuilt.length===wordTarget().length;
+  const text=full?wordTasks[wordTaskIndex].word:letter;
+  $("wordStatus").textContent=full?text+" 완성!":"다음 글자를 만들어 보세요.";
+  speakText(text,$("wordStatus"));
+}
+[unicodeInitials,unicodeVowels,finalLetters].forEach((choices,step)=>{
+  choices.forEach(value=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="letter "+(step===1?"vowel":"consonant");
+    button.textContent=value||"없음";
+    button.setAttribute("aria-label",value?stepNames[step]+" "+value:"받침 없음");
+    button.addEventListener("click",()=>chooseWordPiece(step,value));
+    wordGrids[step].appendChild(button);
+  });
+});
+wordSteps.forEach((button,index)=>button.addEventListener("click",()=>{
+  wordStep=index;
+  renderWordBuilder();
+}));
+$("wordConfirm").addEventListener("click",confirmWordLetter);
+$("wordListen").addEventListener("click",()=>speakText(wordTasks[wordTaskIndex].word,$("wordStatus")));
+$("wordNext").addEventListener("click",()=>{
+  wordTaskIndex=(wordTaskIndex+1)%wordTasks.length;
+  resetWord();
+});
+$("wordTab").addEventListener("click",()=>switchMode("word"));
+resetWord();
 </script>
 </body>
 </html>
